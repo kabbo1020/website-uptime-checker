@@ -1,0 +1,31 @@
+{
+  "bin": {
+    "website-uptime-checker": "src/cli.js"
+  },
+  "description": "Website uptime checker CLI: check if websites are up or down, measure HTTP response time and status codes, watch sites on an interval, and keep a CSV history with per-site uptime reports. Zero dependencies, Node.js 18+.",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "website-uptime-checker",
+    "uptime-checker",
+    "is-my-website-down",
+    "website-down-checker",
+    "http-status-checker",
+    "site-monitoring",
+    "website-monitoring",
+    "uptime-monitor",
+    "health-check",
+    "response-time",
+    "nodejs",
+    "cli"
+  ],
+  "license": "MIT",
+  "main": "src/checker.js",
+  "name": "website-uptime-checker",
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  },
+  "version": "1.0.0"
+}

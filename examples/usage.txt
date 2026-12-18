@@ -1,0 +1,27 @@
+website-uptime-checker — example commands
+=========================================
+
+1) Check one or more sites (https:// is added automatically):
+   node src/cli.js check example.com https://nodejs.org
+
+2) Require an exact status code and a keyword in the page:
+   node src/cli.js check example.com --expect-status 200 --keyword "Example Domain"
+
+3) Faster timeout, fewer retries, more parallel checks:
+   node src/cli.js check example.com wikipedia.org --timeout 3000 --retries 1 --concurrency 10
+
+4) Check every site from a config file and save a CSV history:
+   node src/cli.js check --config examples/sites.json --history history.csv
+
+5) Machine-readable output (for scripts and cron jobs):
+   node src/cli.js check example.com --json
+
+6) Watch sites every 60 seconds for 10 rounds (Ctrl-C stops early):
+   node src/cli.js watch example.com --interval 60 --rounds 10 --history history.csv
+
+7) Per-site uptime report from the saved history:
+   node src/cli.js --report history.csv
+
+Exit codes: 0 = all sites up, 1 = at least one site down, 2 = usage error.
+That makes it easy to use in cron or CI, e.g.:
+   node src/cli.js check example.com --history history.csv || echo "site down!"
